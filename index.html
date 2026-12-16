@@ -25,22 +25,53 @@
   <meta name="twitter:title" content="SEASI — Sufiyan's Empire of Artificial Super Intelligence" />
   <meta name="twitter:description" content="Engineering Beyond Human Limits. Official Article By SEASI." />
 
-  <!-- JSON-LD Structured Data for Google & AI -->
-  <script type="application/ld+json">
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "SEASI",
-  "alternateName": "Sufiyan's Empire of Artificial Super Intelligence",
-  "url": "https://seasi-website.vercel.app/",
-  "logo": "https://seasi-website.vercel.app/linkedin-seasi.png",
-  "description": "SEASI is a futuristic technology empire founded to accelerate Artificial Super Intelligence before its time and build scalable web ecosystems.",
-  "founder": {
-    "@type": "Person",
-    "name": "Muhammad Sufiyan Awan"
-  },
-  "sameAs": [
-    "https://www.linkedin.com/company/seasi"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://seasi-website.vercel.app/#organization",
+      "name": "SEASI",
+      "alternateName": "Sufiyan's Empire of Artificial Super Intelligence",
+      "url": "https://seasi-website.vercel.app/",
+      "logo": "https://seasi-website.vercel.app/icon-512.png",
+      "description": "SEASI (Sufiyan's Empire of Artificial Super Intelligence) is a futuristic technology and AI platform founded by Muhammad Sufiyan Awan to accelerate Artificial Super Intelligence (ASI) before its time.",
+      "foundingDate": "2025",
+      "founder": {
+        "@type": "Person",
+        "@id": "https://seasi-website.vercel.app/#founder",
+        "name": "Muhammad Sufiyan Awan",
+        "jobTitle": "Founder & Lead Full-Stack Developer",
+        "url": "https://www.linkedin.com/company/seasi"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/seasi",
+        "https://github.com/SufiyanKhan-Code/seasi-website"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://seasi-website.vercel.app/#website",
+      "url": "https://seasi-website.vercel.app/",
+      "name": "SEASI — Sufiyan's Empire of Artificial Super Intelligence",
+      "publisher": {
+        "@id": "https://seasi-website.vercel.app/#organization"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://seasi-website.vercel.app/#article",
+      "headline": "Official Article By SEASI",
+      "description": "Official declaration of SEASI by founder Muhammad Sufiyan Awan.",
+      "author": {
+        "@id": "https://seasi-website.vercel.app/#founder"
+      },
+      "publisher": {
+        "@id": "https://seasi-website.vercel.app/#organization"
+      },
+      "mainEntityOfPage": "https://seasi-website.vercel.app/"
+    }
   ]
 }
 </script>

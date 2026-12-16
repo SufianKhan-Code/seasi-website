@@ -221,10 +221,6 @@ function App() {
               <span className="desc-line roll-item" data-hero="true">
                 and accelerating Artificial Super Intelligence before its time. Built to dominate the future.
               </span>
-              <span className="desc-line roll-item" data-hero="true">
-                and accelerating Artificial Super Intelligence before its time.
-                Built to dominate the future.
-              </span>
             </p>
 
             <div className="cta-wrap roll-item" data-hero="true">

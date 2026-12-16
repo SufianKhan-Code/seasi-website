@@ -183,10 +183,10 @@ function App() {
     };
   }, []);
 
-return (
-  <div className="app-wrapper">
-    {/* FIXED BACKGROUND LAYER FOR MOBILE & DESKTOP */}
-    <div className="seasi-bg-layer" aria-hidden="true"></div>
+  return (
+    <div className="app-wrapper">
+      {/* FIXED BACKGROUND LAYER FOR MOBILE & DESKTOP */}
+      <div className="seasi-bg-layer" aria-hidden="true"></div>
 
       <main>
         {/* HERO SECTION */}
@@ -216,7 +216,10 @@ return (
 
             <p className="hero-desc">
               <span className="desc-line roll-item" data-hero="true">
-                SEASI is engineering next-gen web platforms today
+                SEASI is engineering next-gen web platforms today{' '}
+              </span>
+              <span className="desc-line roll-item" data-hero="true">
+                and accelerating Artificial Super Intelligence before its time. Built to dominate the future.
               </span>
               <span className="desc-line roll-item" data-hero="true">
                 and accelerating Artificial Super Intelligence before its time.

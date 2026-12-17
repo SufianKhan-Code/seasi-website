@@ -146,8 +146,8 @@ function Home() {
         e.deltaMode === 1
           ? e.deltaY * 32
           : e.deltaMode === 2
-          ? e.deltaY * 300
-          : e.deltaY;
+            ? e.deltaY * 300
+            : e.deltaY;
 
       targetScroll = clamp(targetScroll + delta * 0.92, 0, maxScroll);
       startLoop();
@@ -335,13 +335,19 @@ function Home() {
   );
 }
 
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/about" element={<About />} />
+    </Routes>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

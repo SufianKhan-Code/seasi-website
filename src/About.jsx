@@ -75,8 +75,8 @@ function About() {
         },
         areaServed: 'Worldwide',
         sameAs: [
-          'https://www.linkedin.com/company/seasi',
-          'https://github.com/SufiyanKhan-Code/seasi-website',
+          'https://linkedin.com/company/seasi-intelligence',
+          'https://github.com/SufianKhan-Code/seasi-website',
         ],
       },
     });

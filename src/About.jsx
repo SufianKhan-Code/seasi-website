@@ -149,14 +149,14 @@ function About() {
             <div className="official-links">
               <Link to="/">Official Website</Link>
               <a
-                href="https://www.linkedin.com/company/seasi"
+                href="https://linkedin.com/company/seasi-intelligence"
                 target="_blank"
                 rel="noreferrer"
               >
                 LinkedIn Company Page
               </a>
               <a
-                href="https://github.com/SufiyanKhan-Code/seasi-website"
+                href="https://github.com/SufianKhan-Code/seasi-website"
                 target="_blank"
                 rel="noreferrer"
               >

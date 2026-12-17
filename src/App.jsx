@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import About from './About';
 import './App.css';
 
-function App() {
+function Home() {
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
@@ -15,7 +17,6 @@ function App() {
     let isAnimating = false;
     let isProgrammatic = false;
 
-    // Har item ki document position measure karein
     const measure = () => {
       maxScroll = Math.max(
         0,
@@ -38,7 +39,6 @@ function App() {
 
     const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
 
-    // 3D Roll + Blur Transform Apply
     const applyTransforms = (scrollY) => {
       const vh = window.innerHeight || 800;
 
@@ -89,18 +89,20 @@ function App() {
         const blur = roll * 14;
         const opacity = Math.max(0, 1 - roll * 1.18);
 
-        el.style.transform = `perspective(1150px) translate3d(0, ${translateY.toFixed(2)}px, ${translateZ.toFixed(2)}px) rotateX(${rotateX.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        el.style.transform = `perspective(1150px) translate3d(0, ${translateY.toFixed(
+          2
+        )}px, ${translateZ.toFixed(2)}px) rotateX(${rotateX.toFixed(
+          2
+        )}deg) scale(${scale.toFixed(4)})`;
         el.style.filter = `blur(${blur.toFixed(2)}px)`;
         el.style.opacity = opacity.toFixed(3);
       });
     };
 
-    // Main 60Hz / ProMotion RAF Loop (Apple-style slow-motion damping)
     const tick = (now) => {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      // Slow-motion exponential decay (damping 5.4 = weighty iPhone feel)
       const damping = 5.4;
       const ease = 1 - Math.exp(-damping * dt);
 
@@ -110,7 +112,6 @@ function App() {
         smoothScroll = targetScroll;
       }
 
-      // Programmatic native scroll sync (sirf tab jab wheel engine chal raha ho)
       if (Math.abs(window.scrollY - smoothScroll) > 1.2) {
         isProgrammatic = true;
         window.scrollTo(0, smoothScroll);
@@ -137,22 +138,21 @@ function App() {
       }
     };
 
-    // Desktop / Trackpad Wheel Intercept (iOS Momentum Slow-Mo)
     const onWheel = (e) => {
-      // Ctrl+wheel zoom ko break na karein
       if (e.ctrlKey) return;
-
       e.preventDefault();
 
       const delta =
-        e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * 300 : e.deltaY;
+        e.deltaMode === 1
+          ? e.deltaY * 32
+          : e.deltaMode === 2
+          ? e.deltaY * 300
+          : e.deltaY;
 
-      // Slight slow-motion resistance multiplier
       targetScroll = clamp(targetScroll + delta * 0.92, 0, maxScroll);
       startLoop();
     };
 
-    // Native Scrollbar Drag / Keyboard / Touch Sync
     const onScroll = () => {
       if (isProgrammatic) return;
       const nativeY = window.scrollY || window.pageYOffset || 0;
@@ -185,11 +185,7 @@ function App() {
 
   return (
     <div className="app-wrapper">
-      {/* FIXED BACKGROUND LAYER FOR MOBILE & DESKTOP */}
-      <div className="seasi-bg-layer" aria-hidden="true"></div>
-
       <main>
-        {/* HERO SECTION */}
         <section className="hero-section">
           <div className="hero-top roll-item" data-hero="true" data-top="true">
             <div className="brand-logo">SEASI</div>
@@ -219,19 +215,15 @@ function App() {
                 SEASI is engineering next-gen web platforms today{' '}
               </span>
               <span className="desc-line roll-item" data-hero="true">
-                and accelerating Artificial Super Intelligence before its time. Built to dominate the future.
+                and accelerating Artificial Super Intelligence before its time.
+                Built to dominate the future.
               </span>
             </p>
 
             <div className="cta-wrap roll-item" data-hero="true">
-              <a
-                href="https://www.linkedin.com/company/seasi"
-                target="_blank"
-                rel="noreferrer"
-                className="cta-btn"
-              >
+              <Link to="/about" className="cta-btn">
                 Explore SEASI
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -248,7 +240,9 @@ function App() {
                 <div className="mockup-fallback">
                   <p style={{ fontSize: '1rem', color: '#a1a1aa' }}>
                     LinkedIn image save karein:{' '}
-                    <code style={{ color: '#fff' }}>public/linkedin-seasi.png</code>
+                    <code style={{ color: '#fff' }}>
+                      public/linkedin-seasi.png
+                    </code>
                   </p>
                   <p style={{ fontSize: '0.85rem' }}>
                     SEASI — Official LinkedIn Page Preview
@@ -259,7 +253,6 @@ function App() {
           </div>
         </section>
 
-        {/* OFFICIAL ARTICLE SECTION */}
         <section className="official-article-section">
           <div className="official-article-plane roll-item" data-large="true">
             <header className="article-header">
@@ -298,7 +291,6 @@ function App() {
         </section>
       </main>
 
-      {/* OFFICIAL RIGHTS FOOTER */}
       <footer className="official-footer">
         <div className="footer-inner">
           <div className="footer-top">
@@ -323,6 +315,8 @@ function App() {
           </div>
 
           <div className="footer-bottom">
+            <Link to="/about">About SEASI</Link>
+            <span className="footer-dot">•</span>
             <a
               href="https://www.linkedin.com/company/seasi"
               target="_blank"
@@ -341,4 +335,13 @@ function App() {
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}

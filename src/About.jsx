@@ -17,7 +17,7 @@ const entityFacts = [
   },
   {
     label: 'Founder & Architect',
-    value: 'Muhammad Sufiyan Awan',
+    value: 'Muhammed Sufiyan Awan',
   },
   {
     label: 'Headquarters',
@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: 'Who founded SEASI?',
-    a: 'SEASI was founded by Muhammad Sufiyan Awan, a teenage full-stack web developer and product builder from Pakistan.',
+    a: 'SEASI was founded by Muhammed Sufiyan Awan, a teenage full-stack web developer and product builder from Pakistan.',
   },
   {
     q: 'What is the mission of SEASI?',
@@ -70,7 +70,7 @@ function About() {
         foundingDate: '2025',
         founder: {
           '@type': 'Person',
-          name: 'Muhammad Sufiyan Awan',
+          name: 'Muhammed Sufiyan Awan',
           jobTitle: 'Founder & Lead Full-Stack Developer',
         },
         areaServed: 'Worldwide',
@@ -113,7 +113,7 @@ function About() {
               </strong>{' '}
               is an independent technology, software engineering, and deep-tech
               organization founded in Pakistan by{' '}
-              <strong>Muhammad Sufiyan Awan</strong> in 2025. SEASI builds
+              <strong>Muhammed Sufiyan Awan</strong> in 2025. SEASI builds
               high-performance full-stack web platforms and scalable digital
               products today, while dedicating its long-term mission to the
               arrival of Artificial Super Intelligence (ASI).
